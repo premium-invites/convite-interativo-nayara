@@ -15,7 +15,7 @@ window.CONFIG = {
     mensagemRecusa: "Olá! Agradeço pelo convite, mas infelizmente não poderei comparecer ao aniversário da Nayara.",
   },
   // PENDENTE: cole o link exato do Google Maps entre as aspas abaixo.
-  mapa: "",
+  mapa: "https://maps.app.goo.gl/aKL2rM1m9nbN77CT7?g_st=aw",
   contatoStudio: {
     numero: "5588988692212",
     mensagem: "Olá, vim pelo convite da Nayara e gostaria de conhecer os convites da Premium Invites.",
