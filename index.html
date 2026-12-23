@@ -1,0 +1,105 @@
+---
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4d202c">
+  <meta name="robots" content="noindex,nofollow">
+  {% comment %}GitHub Pages/Jekyll: resolve a URL absoluta da imagem social.{% endcomment %}
+  {% assign base_social = site.url | append: site.baseurl %}
+  {% assign foto_social = base_social | append: '/assets/preview-whatsapp.jpg' %}
+  {% assign nome_social = site.github.repository_name | default: site.title | default: 'Nayara' | remove: 'convite-interativo-' | remove: 'convite-' | replace: '-', ' ' | capitalize %}
+  <title>{{ nome_social | escape }} • Convite Especial | Premium Invites</title>
+  <meta name="description" content="Você está convidado! Abra o convite e descubra os detalhes da celebração.">
+  <link rel="canonical" href="{{ base_social }}/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Premium Invites">
+  <meta property="og:title" content="{{ nome_social | escape }} • Convite Especial">
+  <meta property="og:description" content="Você está convidado! Abra o convite e descubra os detalhes da celebração.">
+  <meta property="og:url" content="{{ base_social }}/">
+  <meta property="og:image" content="{{ foto_social }}">
+  <meta property="og:image:secure_url" content="{{ foto_social }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Arte de prévia do convite Premium Invites">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ nome_social | escape }} • Convite Especial">
+  <meta name="twitter:description" content="Você está convidado! Abra o convite especial.">
+  <meta name="twitter:image" content="{{ foto_social }}">
+  <style>
+    *{box-sizing:border-box} html,body{width:100%;height:100%;margin:0}
+    :root{--fundo:#4d202c;--destaque:#f6c679;--texto:#fff8f3;--vidro:rgba(111,42,57,.65);--borda:rgba(255,224,166,.9)}
+    body{background:#28121a;color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+    button{font:inherit;color:inherit;cursor:pointer} button:focus-visible{outline:3px solid #ffe7a3;outline-offset:2px}
+    #app{width:100%;height:100vh;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at center,var(--fundo),#28121a)}
+    #stage{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;overflow:hidden;isolation:isolate;background:var(--fundo);box-shadow:0 0 70px #0009}
+    .screen{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease}
+    .screen.active{opacity:1;visibility:visible;pointer-events:auto;z-index:1}
+    .art{width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
+    .area{position:absolute;border:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation;border-radius:18px}
+    .area.transparent{border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .area.transparent .lbl,.area.transparent .sym{display:none}
+    .area.glass,.area.utility{background:var(--vidro);border:1px solid var(--borda);backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);box-shadow:inset 0 1px 1px #fff8,0 3px 14px #0003;padding:4px;gap:3px}
+    .area.glass{border-radius:24%;flex-direction:column}.area.utility{border-radius:100px}.area.glass:active,.area.utility:active{transform:scale(.97)}
+    .sym{font-size:clamp(17px,4vw,28px);line-height:1}.lbl{font-size:clamp(9px,2.4vw,14px);font-weight:650;line-height:1.15;text-shadow:0 1px 3px #0008}
+    .info-button.glass{border-radius:50%}.info-button .lbl{display:none}
+    #musicControl{position:absolute;top:10px;right:10px;z-index:10;border-radius:50%;width:36px;height:36px;display:none;place-items:center;background:var(--vidro);border:1px solid var(--borda);backdrop-filter:blur(12px);font-size:20px}
+    #musicPrompt{position:absolute;top:53px;right:10px;max-width:calc(100% - 20px);z-index:11;display:none;background:#49222fec;color:#fff;border:1px solid var(--borda);border-radius:100px;padding:10px 14px;min-height:42px;font-size:12px;font-weight:650} #musicPrompt.show{display:block}
+    #videoScreen{background:#000} #openingVideo{width:100%;height:100%;object-fit:contain} #skipVideo{position:absolute;right:14px;bottom:20px;background:#26131cd9;border:1px solid #fff8;border-radius:100px;padding:10px 15px;font-size:13px}
+    #openCover{position:absolute;inset:0;border:0;background:none;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-end;padding-bottom:11%;text-shadow:0 2px 7px #0009}
+    #coverPrompt{background:#49222f90;padding:9px 22px;border:1px solid #fff9;border-radius:100px;font-size:13px;backdrop-filter:blur(9px)} #coverPrompt[hidden]{display:none}
+    #infoScrim{position:absolute;inset:0;background:#170a12c9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:12;display:none;place-items:center} #infoScrim.open{display:grid}
+    #infoCard{position:relative;width:min(88%,360px);aspect-ratio:3/4;overflow:hidden;border-radius:18px;box-shadow:0 16px 50px #0009}
+    #infoCard .art{position:absolute;inset:0} #infoDismiss{z-index:3;border-radius:50%} #infoDismiss .sym{font-size:clamp(18px,5vw,28px)}
+    .notice{position:absolute;left:6%;right:6%;bottom:4%;z-index:20;background:#49222ff5;border:1px solid var(--borda);padding:10px 12px;border-radius:12px;text-align:center;font-size:13px;pointer-events:none}
+    .countdown{font-size:clamp(11px,3vw,17px);font-variant-numeric:tabular-nums;font-weight:700;width:100%;border-radius:100px;background:var(--vidro);border:1px solid var(--borda);padding:8px}
+    #editorUI{position:fixed;z-index:99;top:8px;left:8px;width:min(350px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:12px;background:#321c2df5;border:1px solid #f5d2b0;border-radius:14px;color:white;display:none;gap:8px;box-shadow:0 8px 30px #0008}
+    #editorUI.open{display:grid} #editorUI label{font-size:12px;font-weight:650;display:block} #editorUI select,#editorUI button{width:100%;background:#5b344b;color:white;border:1px solid #ffffff55;border-radius:8px;padding:9px;font-size:13px} #editorUI textarea{font-size:11px;width:100%;max-height:170px;background:#271422;color:white;resize:vertical}
+    #editorUI .editor-hint{color:#f1d6e5;line-height:1.35} #editorUI .editor-group{display:grid;gap:5px} #editorUI .editor-preview{display:flex;align-items:center;gap:8px;font-weight:500}
+    #editorUI.editor-collapsed > :not(strong):not(#editMinimize){display:none}
+    .editor-on .area{outline:1.5px dashed #ffe478;outline-offset:-2px;background:#51450155!important;cursor:grab;touch-action:none}
+    .editor-on .area[data-selected="true"]{outline:2.5px solid #64e4ff;outline-offset:-2px;background:#2a85a355!important}
+    .editor-on .area::after{content:attr(data-editor);position:absolute;bottom:100%;left:0;background:#332b17e8;color:white;font-size:10px;padding:2px 5px;border-radius:5px;white-space:nowrap;pointer-events:none}
+    .resize-handle{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:4px;background:#ffe478;border:2px solid #352c17;display:none}
+    .editor-on .resize-handle{display:block;cursor:nwse-resize}
+    .editor-on.editor-preview-mode .area{outline:0!important;cursor:default;background:transparent!important}
+    .editor-on.editor-preview-mode .area.glass,.editor-on.editor-preview-mode .area.utility{background:var(--vidro)!important}
+    .editor-on.editor-preview-mode .area::after,.editor-on.editor-preview-mode .resize-handle{display:none!important}
+    @media(prefers-reduced-motion:reduce){.screen{transition:none}}
+  </style>
+</head>
+<body>
+  <div id="app"><main id="stage" aria-label="Convite interativo">
+    <section id="carta" class="screen"><img class="art" alt="Envelope de abertura. Toque para abrir"><button id="openCover" type="button" aria-label="Abrir o convite"><span id="coverPrompt">Toque para abrir</span></button></section>
+    <section id="videoScreen" class="screen"><video id="openingVideo" playsinline webkit-playsinline preload="metadata"></video><button id="skipVideo" type="button">Pular vídeo</button></section>
+    <section id="principal" class="screen"><img class="art" alt="Página principal do convite"><div id="mainAreas"></div></section>
+    <section id="manual" class="screen"><img class="art" alt="Manual do convidado"><div id="manualAreas"></div></section>
+    <section id="dresscode" class="screen"><img class="art" alt="Dress code"><div id="dressAreas"></div></section>
+    <section id="presentes" class="screen"><img class="art" alt="Sugestões de presentes"><div id="giftAreas"></div></section>
+    <section id="confirmacao" class="screen"><img class="art" alt="Confirmação de presença"><div id="confirmAreas"></div></section>
+    <section id="localizacao" class="screen"><img class="art" alt="Localização da festa"><div id="mapAreas"></div></section>
+    <button id="musicControl" type="button" aria-label="Ativar ou pausar música">♪</button>
+    <button id="musicPrompt" type="button">🎵 Toque para ouvir a música</button>
+    <div id="infoScrim" role="dialog" aria-modal="true" aria-label="Informações do convite"><div id="infoCard"><img class="art" alt="Informações e contato da Premium Invites"><button id="infoDismiss" class="area" type="button" aria-label="Fechar informações"><span class="sym">×</span></button><div id="infoAreas"></div></div></div>
+  </main></div>
+  <section id="editorUI" aria-label="Editor de áreas clicáveis">
+    <strong>EDITAR BOTÕES • ?editor=1</strong><button id="editMinimize" type="button">Minimizar editor</button>
+    <small class="editor-hint">Escolha a tela e o botão. Arraste a área marcada para mover e use o quadradinho para redimensionar.</small>
+    <div class="editor-group"><label for="editView">1. Tela</label><select id="editView"><option value="principal">Principal</option><option value="manual">Manual</option><option value="dresscode">Dress code</option><option value="presentes">Presentes</option><option value="confirmacao">Confirmação de presença</option><option value="localizacao">Localização</option><option value="info">Pop-up Info</option></select></div>
+    <div class="editor-group"><label for="editTarget">2. Botão / área de clique</label><select id="editTarget"></select></div>
+    <div class="editor-group"><label for="editAppearance">3. Aparência desse botão</label><select id="editAppearance"><option value="invisivel">Somente área de clique (invisível)</option><option value="glass">Mostrar botão Liquid Glass</option><option value="utilitario">Mostrar botão simples</option></select></div>
+    <button id="editAllInvisible" type="button">Deixar todos desta tela invisíveis</button>
+    <label class="editor-preview" for="editPreview"><input id="editPreview" type="checkbox"> Visualizar sem marcações de edição</label>
+    <button id="editCopy" type="button">Copiar posições + aparências</button>
+    <button id="editDownload" type="button">Baixar config.js completo</button>
+    <small class="editor-hint">Substitua os blocos hotspots e aparenciaBotoes ou o config.js completo pelo arquivo exportado.</small>
+    <textarea id="editOutput" rows="5" readonly placeholder="Código para o config.js"></textarea>
+  </section>
+  <script src="config.js?v=183-nayara1"></script>
+  <script src="motor.js?v=183-nayara1"></script>
+</body>
+</html>

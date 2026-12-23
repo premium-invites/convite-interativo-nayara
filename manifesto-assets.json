@@ -1,0 +1,136 @@
+[
+  {
+    "arquivo": "assets/carta.webp",
+    "bytes": 429110,
+    "sha256": "39aaf7917a48748b40c90d5329e3ae6d32eb8606c27448a826d11c3f92e0e368",
+    "formato": "WEBP",
+    "dimensoes": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "arquivo": "assets/confirmacao.webp",
+    "bytes": 568214,
+    "sha256": "dacc6c2e5027258ab1640dcbac32d2e4f7dfe333f83fec06e81fa98fbede3ed3",
+    "formato": "WEBP",
+    "dimensoes": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "arquivo": "assets/dresscode.webp",
+    "bytes": 517658,
+    "sha256": "749a656b1d6a66aad4b3a2c20a951d9f0ae00e2dc9370bcc1caf9e2c434f4be6",
+    "formato": "WEBP",
+    "dimensoes": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "arquivo": "assets/info.webp",
+    "bytes": 459436,
+    "sha256": "a84b8047fb4df04b301680664618a73d2fa75889a6d9f0a7f70cea1c83b6ae0a",
+    "formato": "WEBP",
+    "dimensoes": [
+      1080,
+      1440
+    ]
+  },
+  {
+    "arquivo": "assets/localizacao.webp",
+    "bytes": 518944,
+    "sha256": "3d319429500c094115fbc4b0f330a9818b03935bd9e6a51ed8005c858885d74f",
+    "formato": "WEBP",
+    "dimensoes": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "arquivo": "assets/manual.webp",
+    "bytes": 585500,
+    "sha256": "800594dee3612c1533bcab1e5dfcd51d715c471984005932d63f4b0c2a7e5195",
+    "formato": "WEBP",
+    "dimensoes": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "arquivo": "assets/musica.mp3",
+    "bytes": 3889187,
+    "sha256": "3757b1ac80f60da284cf4c96595765da2c4576ccf95debff432d604bc9f27232",
+    "midia": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "format_name": "mp3",
+        "duration": "166.896327"
+      }
+    }
+  },
+  {
+    "arquivo": "assets/presentes.webp",
+    "bytes": 511778,
+    "sha256": "b9f7342c147b77d958564bc931c16925422209f5f2e3a911b02a6b6ff1221090",
+    "formato": "WEBP",
+    "dimensoes": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "arquivo": "assets/preview-whatsapp.jpg",
+    "bytes": 441582,
+    "sha256": "6be31db5af74c96d8e77f513f9370fce47b9d7f610facf5202bb5bccdc632d2d",
+    "formato": "JPEG",
+    "dimensoes": [
+      1200,
+      630
+    ]
+  },
+  {
+    "arquivo": "assets/principal.webp",
+    "bytes": 559738,
+    "sha256": "9baf2137903806dffa5904cf779cfaa267cacd0b4e30e29da942f33b58633046",
+    "formato": "WEBP",
+    "dimensoes": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "arquivo": "assets/video.mp4",
+    "bytes": 7796953,
+    "sha256": "918019f6a6ea2f57aac2a17d740b1360486cd96fdc2658b6e1833318894f74a3",
+    "midia": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": "16.021995"
+      }
+    }
+  }
+]

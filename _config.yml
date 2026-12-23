@@ -1,0 +1,4 @@
+# Premium Invites Studio — GitHub Pages / Jekyll
+# O GitHub Pages detecta automaticamente o repositório. Não fixar url/baseurl.
+plugins:
+  - jekyll-github-metadata
