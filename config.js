@@ -62,7 +62,7 @@ window.CONFIG = {
     manual: true,
     dresscode: true,
     presentes: true,
-    contagem: false,
+    contagem: true,
     pix: false,
   },
   artes: {
@@ -109,12 +109,12 @@ window.CONFIG = {
   },
   // Coordenadas percentuais medidas sobre cada arte; Info usa 3:4.
   hotspots: {
-    confirm: {"left": 9.54, "top": 53.49, "width": 26.39, "height": 14.64},
-    map: {"left": 37.41, "top": 53.49, "width": 25.93, "height": 14.64},
-    gift: {"left": 64.63, "top": 53.49, "width": 26.39, "height": 14.64},
-    manual: {"left": 21.94, "top": 68.23, "width": 27.5, "height": 14.43},
-    dress: {"left": 51.3, "top": 68.23, "width": 27.5, "height": 14.43},
-    info: {"left": 43.98, "top": 83.39, "width": 12.59, "height": 6.93},
+    confirm: {"left": 9.5, "top": 47.4, "width": 25.0, "height": 14.1},
+    map: {"left": 36.5, "top": 47.4, "width": 25.0, "height": 14.1},
+    gift: {"left": 62.7, "top": 47.4, "width": 25.0, "height": 14.1},
+    manual: {"left": 21.7, "top": 59.6, "width": 25.0, "height": 14.1},
+    dress: {"left": 49.2, "top": 59.6, "width": 25.0, "height": 14.1},
+    info: {"left": 43.1, "top": 71.9, "width": 13.0, "height": 7.4},
     confirmarSim: {"left": 11.39, "top": 62.4, "width": 36.94, "height": 19.38},
     confirmarNao: {"left": 51.3, "top": 62.4, "width": 36.94, "height": 19.38},
     voltarConfirmacao: {"left": 17.78, "top": 82.55, "width": 64.44, "height": 8.18},
@@ -127,7 +127,7 @@ window.CONFIG = {
     fecharInfo: {"left": 87.31, "top": 1.18, "width": 11.39, "height": 8.61},
     album: {"left": 38, "top": 80, "width": 24, "height": 13.5},
     pix: {"left": 23, "top": 80, "width": 54, "height": 7},
-    contador: {"left": 20, "top": 46, "width": 60, "height": 9},
+    contador: {"left": 11.0, "top": 82.0, "width": 78.0, "height": 9.8},
   },
   botoesNasArtes: {
     mostrarVoltar: false,
