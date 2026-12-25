@@ -41,6 +41,7 @@
     .screen.active{opacity:1;visibility:visible;pointer-events:auto;z-index:1}
     .art{width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
     .area{position:absolute;border:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation;border-radius:18px}
+    .area[data-key="confirm"],.area[data-key="map"],.area[data-key="gift"],.area[data-key="manual"],.area[data-key="dress"],.area[data-key="info"]{border-radius:50%}
     .area.transparent{border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
     .area.transparent .lbl,.area.transparent .sym{display:none}
     .area.glass,.area.utility{background:var(--vidro);border:1px solid var(--borda);backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);box-shadow:inset 0 1px 1px #fff8,0 3px 14px #0003;padding:4px;gap:3px}
